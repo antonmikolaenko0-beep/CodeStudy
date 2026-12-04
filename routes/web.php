@@ -10,6 +10,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminItemController;
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Controllers\AdminApplicationController;
+use App\Http\Controllers\AdminStatisticsController;
 
 // Головна сторінка
 Route::get('/', function () {
@@ -72,4 +73,6 @@ Route::middleware(['auth', AdminMiddleware::class])
             ->except(['index', 'show']);
 Route::get('/applications', [AdminApplicationController::class, 'index'])
     ->name('applications.index');
+    Route::get('/statistics', [AdminStatisticsController::class, 'index'])
+    ->name('statistics');
     });

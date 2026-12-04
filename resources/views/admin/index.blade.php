@@ -57,6 +57,10 @@
    class="inline-block bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-xl mb-6 font-bold">
     Переглянути заявки
 </a>
+<a href="{{ route('admin.statistics') }}"
+   class="inline-block bg-emerald-600 hover:bg-emerald-500 px-6 py-3 rounded-xl mb-6 font-bold">
+    Статистика
+</a>
 
 @error('course')
     <div class="bg-red-900/40 text-red-300 p-4 rounded-xl mb-6">
