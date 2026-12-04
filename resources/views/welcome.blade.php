@@ -40,6 +40,14 @@
 @endguest
 
 @auth
+@if(Auth::user()->isAdmin())
+
+    <a href="{{ route('admin.index') }}"
+       class="text-yellow-400 font-semibold">
+        Адмін-панель
+    </a>
+
+@endif
 <a href="{{ route('profile') }}"
    class="hover:text-indigo-400">
     Особистий кабінет
