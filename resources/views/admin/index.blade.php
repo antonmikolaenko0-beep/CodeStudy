@@ -49,6 +49,16 @@
     <h2 class="text-3xl font-bold mb-6">
         Навчальні курси
     </h2>
+    <a href="{{ route('admin.items.create') }}"
+   class="inline-block bg-indigo-600 hover:bg-indigo-500 px-6 py-3 rounded-xl mb-6 font-bold">
+    + Створити курс
+</a>
+
+@error('course')
+    <div class="bg-red-900/40 text-red-300 p-4 rounded-xl mb-6">
+        {{ $message }}
+    </div>
+@enderror
 
     <div class="overflow-x-auto bg-slate-900 border border-slate-800 rounded-2xl">
 
@@ -63,6 +73,7 @@
                     <th class="p-4">Статус</th>
                     <th class="p-4">Заявки</th>
                     <th class="p-4">Місця</th>
+                    <th class="p-4">Дії</th>
                 </tr>
 
             </thead>
@@ -116,6 +127,33 @@
                         <td class="p-4">
                             {{ $item->capacity }}
                         </td>
+
+<td class="p-4">
+
+    <div class="flex flex-wrap gap-2">
+
+        <a href="{{ route('admin.items.edit', $item) }}"
+           class="bg-indigo-600 hover:bg-indigo-500 px-3 py-2 rounded-lg text-sm">
+            Редагувати
+        </a>
+
+        <form method="POST"
+              action="{{ route('admin.items.destroy', $item) }}"
+              onsubmit="return confirm('Видалити цей курс?')">
+
+            @csrf
+            @method('DELETE')
+
+            <button type="submit"
+                    class="bg-red-600 hover:bg-red-500 px-3 py-2 rounded-lg text-sm">
+                Видалити
+            </button>
+
+        </form>
+
+    </div>
+
+</td>
 
                     </tr>
 
