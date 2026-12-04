@@ -97,7 +97,7 @@
 
         @forelse($items as $item)
 
-            <article class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+            <article class="course-card "bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col" transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500 hover:shadow-xl hover:shadow-indigo-500/20>
 
                 @if($item->image_path)
                     <img src="{{ asset('storage/'.$item->image_path) }}"

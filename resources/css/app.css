@@ -5,7 +5,151 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
-@theme {
+@theme 
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+        /* CodeStudy — фінальне оформлення */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    color-scheme: dark;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+::selection {
+    background: #6366f1;
+    color: white;
+}
+
+/* Смуга прокручування */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #6366f1;
+}
+
+/* Плавні переходи */
+
+a, button, input, select, textarea {
+    transition: all 0.2s ease;
+}
+
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+button:not(:disabled):hover {
+    filter: brightness(1.1);
+}
+
+button:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+/* Поля введення */
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 4px;
+}
+
+/* Зображення курсів */
+
+img {
+    transition: filter 0.3s ease;
+}
+
+img:hover {
+    filter: brightness(1.1);
+}
+
+/* Таблиці */
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: rgba(99, 102, 241, 0.08);
+}
+
+/* Анімація появи сторінок */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main {
+    animation: fadeIn 0.4s ease;
+}
+
+/* Адаптація під телефон */
+
+@media (max-width: 640px) {
+    header nav {
+        justify-content: center;
+        text-align: center;
+    }
+
+    header nav > div {
+        justify-content: center;
+    }
+
+    h1 {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    main {
+        animation: none;
+    }
+
+    * {
+        transition: none !important;
+    }
+}.course-card {
+    transition: translate 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.course-card:hover {
+    translate: 0 -5px;
+    border-color: #6366f1;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.35);
 }
