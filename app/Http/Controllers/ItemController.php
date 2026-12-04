@@ -51,13 +51,23 @@ class ItemController extends Controller
             compact('items', 'categories'));
     }
 
-    public function show(Item $item)
+        public function show(Item $item)
     {
         abort_unless($item->status === 'published', 404);
 
         $item->load('category')
             ->loadCount('activeApplications');
 
-        return view('items.show', compact('item'));
+        $userId = \Illuminate\Support\Facades\Auth::id();
+
+        $hasActiveApplication = $userId !== null
+            && $item->activeApplications()
+                ->where('user_id', $userId)
+                ->exists();
+
+        return view('items.show', compact(
+            'item',
+            'hasActiveApplication'
+        ));
     }
 }

@@ -89,6 +89,81 @@
                 </p>
             @endif
 
+@if($errors->any())
+    <div class="bg-red-900/40 text-red-300 p-4 rounded-xl mt-6">
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
+
+<div class="mt-8">
+
+    @guest
+
+        <a href="{{ route('login') }}"
+           class="inline-block bg-indigo-600 hover:bg-indigo-500 px-6 py-4 rounded-xl font-bold">
+            Увійти для запису на курс
+        </a>
+
+    @endguest
+
+    @auth
+
+        @if($hasActiveApplication)
+
+            <p class="text-emerald-400 font-bold mb-4">
+                Ви вже записані на цей курс.
+            </p>
+
+            <form method="POST"
+                  action="{{ route('applications.destroy', $item) }}"
+                  onsubmit="return confirm('Скасувати заявку?')">
+
+                @csrf
+                @method('DELETE')
+
+                <button type="submit"
+                        class="bg-red-600 hover:bg-red-500 px-6 py-4 rounded-xl font-bold">
+                    Скасувати заявку
+                </button>
+
+            </form>
+
+        @elseif($item->starts_at->isPast())
+
+            <p class="text-red-400 font-bold">
+                Запис на курс завершено.
+            </p>
+
+        @elseif($item->available_places > 0)
+
+            <form method="POST"
+                  action="{{ route('applications.store', $item) }}">
+
+                @csrf
+
+                <button type="submit"
+                        class="bg-indigo-600 hover:bg-indigo-500 px-6 py-4 rounded-xl font-bold">
+                    Записатися на курс
+                </button>
+
+            </form>
+
+        @else
+
+            <button disabled
+                    class="bg-slate-700 text-slate-400 px-6 py-4 rounded-xl cursor-not-allowed">
+                Немає вільних місць
+            </button>
+
+        @endif
+
+    @endauth
+
+</div>
+
+
         </div>
 
     </div>

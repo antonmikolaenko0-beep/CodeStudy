@@ -46,6 +46,10 @@
                 @endguest
 
                 @auth
+                <a href="{{ route('profile') }}"
+   class="hover:text-indigo-400">
+    Особистий кабінет
+</a>
 
                     <span class="text-indigo-400 font-semibold">
                         {{ Auth::user()->name }}
