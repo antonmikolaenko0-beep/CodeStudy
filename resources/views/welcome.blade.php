@@ -19,6 +19,7 @@
             </a>
 
             <div class="flex flex-wrap gap-6 text-sm text-slate-300">
+                <a href="{{ route('items.index') }}" class="hover:text-indigo-400">Каталог курсів</a>
                 <a href="#about" class="hover:text-indigo-400">Характеристика</a>
                 <a href="#languages" class="hover:text-indigo-400">Мови програмування</a>
                 <a href="#areas" class="hover:text-indigo-400">Сфери використання</a>
