@@ -53,6 +53,10 @@
    class="inline-block bg-indigo-600 hover:bg-indigo-500 px-6 py-3 rounded-xl mb-6 font-bold">
     + Створити курс
 </a>
+<a href="{{ route('admin.applications.index') }}"
+   class="inline-block bg-slate-800 hover:bg-slate-700 px-6 py-3 rounded-xl mb-6 font-bold">
+    Переглянути заявки
+</a>
 
 @error('course')
     <div class="bg-red-900/40 text-red-300 p-4 rounded-xl mb-6">

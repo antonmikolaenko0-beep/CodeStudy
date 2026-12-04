@@ -9,6 +9,7 @@ use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminItemController;
 use App\Http\Middleware\AdminMiddleware;
+use App\Http\Controllers\AdminApplicationController;
 
 // Головна сторінка
 Route::get('/', function () {
@@ -69,5 +70,6 @@ Route::middleware(['auth', AdminMiddleware::class])
 
         Route::resource('items', AdminItemController::class)
             ->except(['index', 'show']);
-
+Route::get('/applications', [AdminApplicationController::class, 'index'])
+    ->name('applications.index');
     });
