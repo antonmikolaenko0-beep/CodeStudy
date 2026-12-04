@@ -15,7 +15,7 @@
         <nav class="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-5">
 
             <a href="/" class="text-2xl font-bold text-indigo-400">
-                &lt;/&gt; CodeStudy
+                &lt;/&gt; 
             </a>
 
             <div class="flex flex-wrap gap-6 text-sm text-slate-300">
@@ -24,6 +24,39 @@
                 <a href="#languages" class="hover:text-indigo-400">Мови програмування</a>
                 <a href="#areas" class="hover:text-indigo-400">Сфери використання</a>
                 <a href="#resources" class="hover:text-indigo-400">Корисні ресурси</a>
+            
+@guest
+
+    <a href="{{ route('login') }}"
+       class="hover:text-indigo-400">
+        Увійти
+    </a>
+
+    <a href="{{ route('register') }}"
+       class="bg-indigo-600 px-4 py-2 rounded-lg">
+        Реєстрація
+    </a>
+
+@endguest
+
+@auth
+
+    <span class="text-indigo-400 font-bold">
+        {{ Auth::user()->name }}
+    </span>
+
+    <form method="POST" action="{{ route('logout') }}">
+        @csrf
+
+        <button type="submit"
+                class="bg-slate-800 hover:bg-red-600 px-4 py-2 rounded-lg">
+            Вийти
+        </button>
+
+    </form>
+
+@endauth
+
             </div>
 
         </nav>
