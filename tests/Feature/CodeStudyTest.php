@@ -82,7 +82,8 @@ class CodeStudyTest extends TestCase
 
     public function test_student_cannot_access_admin(): void
     {
-        $user = User::factory()->create();
+        /** @var User $user */
+$user = User::factory()->create();
 
         $this->actingAs($user);
 
@@ -116,7 +117,8 @@ class CodeStudyTest extends TestCase
     {
         $this->seed();
 
-        $user = User::factory()->create();
+        /** @var User $user */
+$user = User::factory()->create();
 
         $item = Item::where(
             'title', 'Машинне навчання на Python'
