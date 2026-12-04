@@ -6,6 +6,7 @@ use App\Models\Item;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 class AdminItemController extends Controller
@@ -24,9 +25,23 @@ class AdminItemController extends Controller
     {
         $data = $this->validatedData($request);
 
+        unset($data['image']);
+
         $data['created_by'] = $request->user()->id;
 
-        Item::create($data);
+        $path = $this->uploadImage($request);
+
+        $data['image_path'] = $path;
+
+        try {
+            Item::create($data);
+        } catch (\Throwable $e) {
+            if ($path) {
+                Storage::disk('public')->delete($path);
+            }
+
+            throw $e;
+        }
 
         return redirect()->route('admin.index')
             ->with('success', 'Курс успішно створено!');
@@ -45,21 +60,48 @@ class AdminItemController extends Controller
     {
         $data = $this->validatedData($request);
 
-        DB::transaction(function () use ($item, $data) {
+        unset($data['image']);
 
-            $item = Item::lockForUpdate()
-                ->findOrFail($item->id);
+        $newImage = $this->uploadImage($request);
 
-            if ($data['capacity'] <
-                $item->activeApplications()->count()) {
+        try {
+            $oldImage = DB::transaction(
+                function () use ($item, $data, $newImage) {
 
-                throw ValidationException::withMessages([
-                    'capacity' => 'Кількість місць не може бути меншою за кількість активних заявок.',
-                ]);
+                    $item = Item::lockForUpdate()
+                        ->findOrFail($item->id);
+
+                    if ($data['capacity'] <
+                        $item->activeApplications()->count()) {
+
+                        throw ValidationException::withMessages([
+                            'capacity' => 'Недостатня кількість місць.',
+                        ]);
+                    }
+
+                    $oldImage = null;
+
+                    if ($newImage) {
+                        $oldImage = $item->image_path;
+                        $data['image_path'] = $newImage;
+                    }
+
+                    $item->update($data);
+
+                    return $oldImage;
+                }
+            );
+        } catch (\Throwable $e) {
+            if ($newImage) {
+                Storage::disk('public')->delete($newImage);
             }
 
-            $item->update($data);
-        });
+            throw $e;
+        }
+
+        if ($oldImage) {
+            Storage::disk('public')->delete($oldImage);
+        }
 
         return redirect()->route('admin.index')
             ->with('success', 'Курс успішно оновлено!');
@@ -67,22 +109,49 @@ class AdminItemController extends Controller
 
     public function destroy(Item $item)
     {
-        DB::transaction(function () use ($item) {
+        $image = DB::transaction(function () use ($item) {
 
             $item = Item::lockForUpdate()
                 ->findOrFail($item->id);
 
             if ($item->applications()->exists()) {
+
                 throw ValidationException::withMessages([
-                    'course' => 'Курс має заявки. Замість видалення перемістіть його до архіву.',
+                    'course' => 'Курс має заявки. Перемістіть його до архіву.',
                 ]);
             }
 
+            $image = $item->image_path;
+
             $item->delete();
+
+            return $image;
         });
+
+        if ($image) {
+            Storage::disk('public')->delete($image);
+        }
 
         return redirect()->route('admin.index')
             ->with('success', 'Курс успішно видалено!');
+    }
+
+    private function uploadImage(Request $request): ?string
+    {
+        if (!$request->hasFile('image')) {
+            return null;
+        }
+
+        $path = $request->file('image')
+            ->store('courses', 'public');
+
+        if (!$path) {
+            throw ValidationException::withMessages([
+                'image' => 'Не вдалося зберегти зображення.',
+            ]);
+        }
+
+        return $path;
     }
 
     private function validatedData(Request $request): array
@@ -95,6 +164,7 @@ class AdminItemController extends Controller
             'ends_at' => 'required|date|after:starts_at',
             'capacity' => 'required|integer|min:1|max:10000',
             'status' => 'required|in:draft,published,archived',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
     }
 }

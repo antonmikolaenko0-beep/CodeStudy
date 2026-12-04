@@ -24,7 +24,7 @@
         </div>
     @endif
 
-    <form method="POST"
+    <form method="POST" enctype="multipart/form-data"
           action="{{ $item->exists
               ? route('admin.items.update', $item)
               : route('admin.items.store') }}"
@@ -87,6 +87,27 @@
                value="{{ old('capacity', $item->capacity ?? 25) }}"
                min="1" max="10000" required
                class="w-full bg-slate-800 rounded-lg p-3 mb-6">
+
+<label class="block mb-2">
+    Зображення курсу
+</label>
+
+@if($item->image_path)
+
+    <img src="{{ asset('storage/'.$item->image_path) }}"
+         alt="{{ $item->title }}"
+         class="w-full h-48 object-cover rounded-xl mb-4">
+
+@endif
+
+<input type="file"
+       name="image"
+       accept="image/jpeg,image/png,image/webp"
+       class="w-full bg-slate-800 rounded-lg p-3 mb-2">
+
+<p class="text-slate-400 text-sm mb-6">
+    Формати: JPG, PNG, WEBP. Максимальний розмір — 2 МБ.
+</p>
 
         <label class="block mb-2">Статус курсу</label>
 
