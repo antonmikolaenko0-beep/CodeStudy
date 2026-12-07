@@ -75,7 +75,7 @@
     </header>
 
     <!-- Головний екран -->
-    <section class="bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 py-28 px-6 text-center">
+    <section class="bg-linear-to-br from-slate-950 via-indigo-950 to-slate-900 py-28 px-6 text-center">
 
         <p class="text-indigo-400 font-semibold tracking-widest mb-5">
             НАВЧАЛЬНА ПЛАТФОРМА
