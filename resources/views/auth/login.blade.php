@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Вхід — CodeStudy')
@@ -17,46 +16,107 @@
             Вітаємо у CodeStudy!
         </p>
 
-        @if($errors->any())
-            <div class="bg-red-900/40 text-red-300 rounded-lg p-4 mb-5">
-                @foreach($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
-            </div>
-        @endif
+        <x-auth-session-status
+            class="mb-4"
+            :status="session('status')" />
 
-        <form method="POST" action="{{ route('login') }}">
+        <form method="POST"
+              action="{{ route('login.store') }}">
 
             @csrf
 
-            <label for="email" class="block mb-2">Електронна пошта</label>
+            <!-- Електронна пошта -->
 
-            <input id="email" type="email" name="email"
-                   value="{{ old('email') }}"
-                   required autocomplete="email"
-                   placeholder="example@gmail.com"
-                   class="w-full bg-slate-800 rounded-lg p-3 mb-5">
+            <div class="mb-5">
 
-            <label for="password" class="block mb-2">Пароль</label>
+                <x-input-label
+                    for="email"
+                    value="Електронна пошта"
+                    class="text-white! text-base! mb-2" />
 
-            <input id="password" type="password" name="password"
-                   required autocomplete="current-password"
-                   placeholder="Введіть пароль"
-                   class="w-full bg-slate-800 rounded-lg p-3 mb-6">
+                <x-text-input
+                    id="email"
+                    type="email"
+                    name="email"
+                    :value="old('email')"
+                    required
+                    autofocus
+                    autocomplete="username"
+                    placeholder="example@gmail.com"
+                    class="block w-full bg-slate-800! text-white! border-transparent! rounded-lg! p-3" />
 
-            <button type="submit"
-                    class="w-full bg-indigo-600 hover:bg-indigo-500 rounded-lg py-3 font-bold">
+                <x-input-error
+                    :messages="$errors->get('email')"
+                    class="mt-2" />
+
+            </div>
+
+            <!-- Пароль -->
+
+            <div class="mb-5">
+
+                <x-input-label
+                    for="password"
+                    value="Пароль"
+                    class="text-white! text-base! mb-2" />
+
+                <x-text-input
+                    id="password"
+                    type="password"
+                    name="password"
+                    required
+                    autocomplete="current-password"
+                    placeholder="Введіть пароль"
+                    class="block w-full bg-slate-800! text-white! border-transparent! rounded-lg! p-3" />
+
+                <x-input-error
+                    :messages="$errors->get('password')"
+                    class="mt-2" />
+
+            </div>
+
+            <!-- Запам'ятати мене -->
+
+            <div class="mb-6">
+
+                <label for="remember_me"
+                       class="flex items-center gap-2">
+
+                    <input id="remember_me"
+                           type="checkbox"
+                           name="remember"
+                           class="rounded bg-slate-800 accent-indigo-600">
+
+                    <span class="text-sm text-slate-400">
+                        Запам'ятати мене
+                    </span>
+
+                </label>
+
+            </div>
+
+            <!-- Кнопка -->
+
+            <x-primary-button
+                class="w-full justify-center bg-indigo-600! hover:bg-indigo-500! focus:bg-indigo-600! active:bg-indigo-700! text-white! rounded-lg! py-3! text-base! font-bold! normal-case! tracking-normal!">
+
                 Увійти
-            </button>
+
+            </x-primary-button>
 
         </form>
 
         <p class="text-slate-400 text-center mt-6">
+
             Немає облікового запису?
 
-            <a href="{{ route('register') }}" class="text-indigo-400">
+            <a href="{{ route('register') }}"
+               class="text-indigo-400">
+
                 Зареєструватися
+
             </a>
+
         </p>
 
     </div>

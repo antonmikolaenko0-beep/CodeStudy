@@ -52,7 +52,7 @@ class CodeStudyTest extends TestCase
             'email' => 'test@example.com',
             'password' => 'TestPassword123!',
             'password_confirmation' => 'TestPassword123!',
-        ])->assertRedirect(route('home'));
+        ])->assertRedirect(route('profile'));
 
         $this->assertDatabaseHas('users', [
             'email' => 'test@example.com',
@@ -70,7 +70,7 @@ class CodeStudyTest extends TestCase
         $this->post('/login', [
             'email' => $user->email,
             'password' => 'TestPassword123!',
-        ])->assertRedirect(route('home'));
+        ])->assertRedirect(route('profile'));
 
         $this->assertAuthenticatedAs($user);
 
